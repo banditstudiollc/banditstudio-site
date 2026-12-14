@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandit Studio · The VELUM ARCHIVES</title>
+<meta name="claude:search" content="The website of Bandit Studio, a small independent game studio. A dark, simple front page lists the games of the VELUM ARCHIVES series as tiles, with about and contact sections below. A game studio homepage.">
+
+<meta name="description" content="Bandit Studio is Jack Stewart and Mike Morrell. We make the VELUM ARCHIVES, a series of story-driven games. First up: VELUM ARCHIVES: Heron Deep.">
+<link rel="canonical" href="https://banditstudio.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bandit Studio">
+<meta property="og:title" content="Bandit Studio · The VELUM ARCHIVES">
+<meta property="og:description" content="Story-driven games from Jack Stewart and Mike Morrell. First up: VELUM ARCHIVES: Heron Deep.">
+<meta property="og:url" content="https://banditstudio.dev/">
+<meta property="og:image" content="https://banditstudio.dev/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root { --bg: #000000; --card: #161616; --line: #2e2e2e; --text: #f2f2f2; --muted: #a6a6a6; --accent: #e0533f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Courier Prime", "Courier New", monospace; }
+a { color: var(--text); }
+a:hover { color: #ff8a7a; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.display { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; }
+
+.site-header { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; padding-top: 24px; padding-bottom: 24px; }
+.wordmark { text-decoration: none; font-size: 22px; letter-spacing: 4px; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: 15px; }
+.site-header nav a { text-decoration: none; }
+
+.hero { padding-top: 112px; padding-bottom: 88px; }
+.hero h1 { margin: 0; max-width: 15ch; font-size: clamp(40px, 12vw, 140px); line-height: 1.02; letter-spacing: -0.04em; }
+.hero p { margin: 24px 0 0; max-width: 640px; font-size: 20px; color: var(--muted); }
+
+.series-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
+h2 { margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: 0.06em; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px; }
+.card { display: flex; flex-direction: column; overflow: hidden; background: transparent; border: 1px solid var(--line); border-radius: 24px; color: var(--text); text-decoration: none; }
+a.card:hover { border-color: #6a6a6a; color: var(--text); }
+a.card:hover .go { color: #ff8a7a; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.card .body { padding: 20px 22px 24px; }
+.kicker { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: var(--accent); }
+.card h3 { margin: 0; font-size: 30px; line-height: 1.15; }
+.card h3 small { display: block; margin-bottom: 6px; font-family: "Courier Prime", "Courier New", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); }
+.card .kicker { margin: 0 0 10px; }
+.card .media { display: grid; place-items: center; aspect-ratio: 16 / 10; border-bottom: 1px dashed #3a3a3a; background: #070707; }
+.card .media span { font-size: clamp(56px, 7vw, 96px); line-height: 1; color: #2e2e2e; }
+.card p { margin: 10px 0 0; color: var(--muted); }
+.card .go { margin-top: 16px; font-weight: 600; color: var(--text); }
+.card.planned { border-style: dashed; border-color: #3a3a3a; }
+.card.planned .kicker { color: #8a8a8a; }
+@media (max-width: 640px) { .card.planned .media { display: none; } }
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 112px; padding-top: 24px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="wordmark display" href="index.html">BANDIT STUDIO LLC</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#games">Games</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="about.html#contact">Contact us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1 class="display">We make story-driven games.</h1>
+  </section>
+
+  <section id="games" class="wrap" aria-labelledby="games-title">
+    <div class="series-head">
+      <h2 id="games-title" class="display">The VELUM ARCHIVES</h2>
+    </div>
+    <div class="grid">
+      <a class="card" href="heron-deep/index.html">
+        <img src="assets/img/heron-deep-card-night.jpg" width="960" height="600" alt="The basement TV playing the night tape of the Heron Deep rig">
+        <div class="body">
+          <p class="kicker">ARCHIVE 01 · IN DEVELOPMENT</p>
+          <h3 class="display"><small>VELUM ARCHIVES:</small>Heron Deep</h3>
+          <p>A first-person story game. East Texas, summer 1999.</p>
+          <p class="go">Open the archive →</p>
+        </div>
+      </a>
+      <div class="card planned">
+        <div class="media" aria-hidden="true"><span class="display">02</span></div>
+        <div class="body">
+          <p class="kicker">ARCHIVE 02 · NEXT UP</p>
+          <h3 class="display"><small>VELUM ARCHIVES:</small>Shiranami</h3>
+          <p>Recovered phone footage. Japan, 2019.</p>
+          <p>A tsunami floods the Shiranami nuclear plant and knocks out its power. The crew is ordered out. One engineer stays behind to keep the reactor cool, and keeps his camera running.</p>
+        </div>
+      </div>
+      <div class="card planned">
+        <div class="media" aria-hidden="true"><span class="display">+</span></div>
+        <div class="body">
+          <p class="kicker">MORE TO COME</p>
+          <h3 class="display">Future archives</h3>
+          <p>Every new title joins the series here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <span>© 2026 Bandit Studio LLC</span>
+  <span>banditstudio.dev</span>
+</footer>
+</body>
+</html>

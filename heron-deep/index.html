@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELUM ARCHIVES: Heron Deep · Bandit Studio</title>
+<meta name="claude:search" content="The game page for VELUM ARCHIVES: Heron Deep, styled like an early-2000s computer desktop: blue windows, desktop icons and a taskbar over an oil-rig wallpaper. It shows the story, features, a trailer placeholder, screenshots and a readme. A retro OS-style game website.">
+
+<meta name="description" content="VELUM ARCHIVES: Heron Deep is a first-person story game set in East Texas, summer 1999. In development for PC by Bandit Studio.">
+<link rel="canonical" href="https://banditstudio.dev/heron-deep/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bandit Studio">
+<meta property="og:title" content="VELUM ARCHIVES: Heron Deep">
+<meta property="og:description" content="A first-person story game. East Texas, summer 1999. In development for PC.">
+<meta property="og:url" content="https://banditstudio.dev/heron-deep/">
+<meta property="og:image" content="https://banditstudio.dev/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2359d0">
+<style>
+:root { --frame: #0b4fd4; --face: #ece9d8; --line: #7f9db9; --edge: #c5c2b2; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { min-height: 100vh; padding-bottom: 40px; color: #000; font: 13px/1.5 Tahoma, Verdana, "Segoe UI", sans-serif; background: #4a6f96 url("../assets/img/wallpaper-rig-night.jpg") center / cover fixed; }
+a { color: #0b3d91; }
+:focus-visible { outline: 2px solid #f8b636; outline-offset: 2px; }
+
+/* Desktop */
+.desktop { max-width: 1400px; margin: 0 auto; padding: 20px 20px 72px; }
+
+/* Windows */
+.windows { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.side, .maincol { display: grid; gap: 20px; }
+.win { overflow: hidden; background: var(--face); border: 3px solid var(--frame); border-top: 0; border-radius: 8px 8px 0 0; box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.45); scroll-margin-top: 16px; }
+.titlebar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 4px 0 8px; color: #fff; background: linear-gradient(#3d8ef5 0%, #1a6aea 9%, #0d5ae0 18%, #0b55d8 50%, #0a50cf 82%, #0846bd 100%); }
+.titlebar h1, .titlebar h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font: bold 13px/1 "Trebuchet MS", Tahoma, sans-serif; text-overflow: ellipsis; text-shadow: 1px 1px 0 #0a1f66; white-space: nowrap; }
+.titlebar svg { flex: none; width: 16px; height: 16px; }
+.controls { display: flex; gap: 2px; }
+.ctl { display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; border: 1px solid #fff; border-radius: 3px; color: #fff; font: bold 12px/1 Tahoma, sans-serif; text-decoration: none; background: linear-gradient(#5b98f8, #1f5fe0); box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.6); }
+.ctl.close { background: linear-gradient(#ec8264, #d64a24 55%, #c2351a); }
+a.ctl.close:hover { filter: brightness(1.12); color: #fff; }
+.menubar { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 3px 8px; border-bottom: 1px solid var(--edge); font-size: 12px; }
+.pane { margin: 4px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); font-size: 15px; line-height: 1.6; }
+.statusbar { display: flex; justify-content: space-between; gap: 12px; padding: 3px 8px; border-top: 1px solid var(--edge); font-size: 12px; }
+
+/* Main window */
+.banner { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.tag { margin: 14px 0 0; color: #555; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.pane h2 { margin: 4px 0 0; color: #0b3d91; font: bold 24px/1.2 "Trebuchet MS", Tahoma, sans-serif; }
+.pane p { margin: 10px 0 0; }
+.features { margin: 14px 0 0; padding-left: 20px; }
+.features li { margin-bottom: 6px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 16px; border: 1px solid #003c74; border-radius: 3px; color: #000; font: 13px Tahoma, Verdana, sans-serif; text-decoration: none; background: linear-gradient(#fff, #ecebe6 86%, #d6d0c5); cursor: pointer; }
+.btn:hover { color: #000; box-shadow: inset 0 0 0 2px #f8b636; }
+.btn:disabled { color: #8b8b8b; border-color: #c9c7ba; background: #f5f4ea; box-shadow: none; cursor: default; }
+
+/* Media player */
+.video { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; margin: 4px; padding: 16px; color: #d9e6ff; text-align: center; font: bold 18px "Trebuchet MS", Tahoma, sans-serif; background: #000; border: 1px solid #23395b; }
+.video:has(video) { padding: 0; }
+.video video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.transport { display: flex; align-items: center; gap: 6px; padding: 6px 8px 8px; }
+.tbtn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid #5a7bb5; border-radius: 50%; color: #1d3f7a; font-size: 10px; background: linear-gradient(#f9fbff, #c8d6ec); }
+.seek { flex: 1; height: 6px; border: 1px solid #8aa0c7; border-radius: 3px; background: #c9d3e3; }
+.time { font-size: 12px; color: #333; }
+
+/* Player buttons and seek bar */
+.tbtn svg { display: block; width: 11px; height: 11px; fill: currentColor; }
+button.tbtn { padding: 0; cursor: pointer; }
+button.tbtn:hover { box-shadow: 0 0 0 2px #f8b636; }
+.tbtn.big { width: 36px; height: 36px; }
+.tbtn.big svg { width: 14px; height: 14px; }
+.tbtn .i-pause, .tbtn .i-muted, .tbtn.on .i-play, .tbtn.on .i-sound { display: none; }
+.tbtn.on .i-pause, .tbtn.on .i-muted { display: block; }
+.transport.live { flex-wrap: wrap; border-top: 1px solid #b9c6dc; background: linear-gradient(#f4f7fc, #d9e3f3); }
+.seekbar { flex: 1 1 120px; min-width: 80px; height: 20px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.seekbar::-webkit-slider-runnable-track { height: 6px; border: 1px solid #8aa0c7; border-radius: 3px; background: #c9d3e3; }
+.seekbar::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 18px; margin-top: -7px; border: 1px solid #3a5f9e; border-radius: 2px; background: linear-gradient(#ffffff, #c8d6ec); }
+.seekbar::-moz-range-track { height: 6px; border: 1px solid #8aa0c7; border-radius: 3px; background: #c9d3e3; }
+.seekbar::-moz-range-thumb { width: 10px; height: 18px; border: 1px solid #3a5f9e; border-radius: 2px; background: linear-gradient(#ffffff, #c8d6ec); }
+.volbar { flex: 0 0 72px; min-width: 0; }
+.seek.vol { flex: 0 0 60px; }
+@media (max-width: 480px) { .volbar, .seek.vol { display: none; } }
+#tepako:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; background: #000; }
+#tepako:fullscreen .video { flex: 1; aspect-ratio: auto; margin: 0; }
+
+/* Picture viewer */
+.strip { display: flex; margin: 4px; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; border: 1px solid #23395b; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.viewbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 8px; }
+.varrows { display: flex; gap: 8px; }
+.vname, .vcount { flex: 1 1 0; min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.vcount { text-align: right; color: #333; }
+.tbtn.nav { width: 36px; height: 36px; border-color: #2f7d2f; color: #fff; background: linear-gradient(#86d486, #3c9a3c 60%, #2f8a2f); }
+.tbtn.nav svg { width: 13px; height: 13px; }
+
+/* Notepad */
+.notepad { margin: 4px; padding: 10px 12px; background: #fff; border: 1px solid var(--line); font: 14px/1.5 "Lucida Console", Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Balloon tip */
+.balloon { position: fixed; right: 12px; bottom: 54px; z-index: 20; width: min(300px, calc(100vw - 24px)); padding: 10px 32px 10px 12px; background: #ffffe1; border: 1px solid #000; border-radius: 8px; box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35); }
+.balloon::before, .balloon::after { content: ""; position: absolute; right: 46px; border-style: solid; border-color: transparent; }
+.balloon::before { bottom: -12px; border-width: 12px 12px 0 0; border-top-color: #000; }
+.balloon::after { bottom: -10px; right: 47px; border-width: 10px 10px 0 0; border-top-color: #ffffe1; }
+.balloon b { display: block; margin-bottom: 2px; }
+.balloon p { margin: 0; }
+.balloon-close { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; padding: 0; border: 1px solid #8a8a8a; border-radius: 3px; background: #fff; font: bold 11px/1 Tahoma, sans-serif; cursor: pointer; }
+
+/* Taskbar */
+.taskbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: stretch; height: 40px; border-top: 1px solid #0c3291; background: linear-gradient(#3e86ee 0%, #2763d8 8%, #2359d0 40%, #1f50c2 90%, #1b46b0 100%); }
+.start { display: flex; align-items: center; padding: 0 26px; border-radius: 0; color: #fff; font: italic bold 18px/1 "Trebuchet MS", Tahoma, sans-serif; text-decoration: none; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); background: linear-gradient(#61bd61 0%, #3c9a3c 12%, #369436 50%, #2f8a2f 88%, #2a7d2a 100%); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35), inset -1px -1px 0 rgba(0, 0, 0, 0.4); }
+.start:hover { color: #fff; filter: brightness(1.08); }
+.tasks { display: flex; flex: 1; gap: 4px; min-width: 0; padding: 5px 8px; overflow: hidden; }
+.tasks a { display: flex; align-items: center; min-width: 0; max-width: 170px; padding: 0 10px; overflow: hidden; border: 1px solid #1941a5; border-radius: 3px; color: #fff; font-size: 12px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; background: linear-gradient(#4a8bf5, #2563df); }
+.tasks a:first-child { background: linear-gradient(#1d4fbf, #2160db); box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4); }
+.tasks a:hover { color: #fff; filter: brightness(1.1); }
+.tray { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-left: 1px solid #0a5ab3; color: #fff; font-size: 12px; background: linear-gradient(#18a9f5, #0f8ce3 50%, #0c7fd6); box-shadow: inset 1px 0 1px rgba(255, 255, 255, 0.35); }
+
+@media (max-width: 1000px) {
+  .desktop { padding: 14px 12px 64px; }
+  .windows { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .tasks, .balloon { display: none; }
+  .taskbar { justify-content: space-between; }
+  .pane { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="desktop">
+
+  <main class="windows">
+    <div class="maincol">
+    <section class="win" id="game" aria-labelledby="game-title">
+      <div class="titlebar">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="4" width="14" height="9" rx="1" fill="#1d1d1d" stroke="#fff"/><rect x="4" y="5.5" width="8" height="2.5" fill="#fff"/></svg>
+        <h1 id="game-title">VELUM ARCHIVES: Heron Deep</h1>
+        <span class="controls" aria-hidden="true"><span class="ctl">_</span><span class="ctl">□</span></span>
+        <a class="ctl close" href="../index.html" aria-label="Close, back to Bandit Studio">×</a>
+      </div>
+      <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Help</span></div>
+      <div class="pane">
+        <img class="banner" src="../assets/img/heron-deep-banner-night.jpg" width="1280" height="720" alt="The basement TV playing the night tape of the Heron Deep rig">
+        <p class="tag">Archive 01 · First-person story game · In development for PC</p>
+        <h2>Summer, 1999. East Texas.</h2>
+        <p>Two years after his father died on the offshore rig Heron Deep, Jack Walker comes home from college for the summer. Then a package arrives holding one tape: VELUM ARCHIVES – Heron Deep. On the old CRT in the basement, the abandoned rig plays back as if someone is still out there, holding the camera. The longer it plays, the less the house feels like home.</p>
+        <ul class="features">
+          <li><b>Two worlds, one screen.</b> Walk the house for real. Watch the rig through a live VHS feed on the CRT.</li>
+          <li><b>Summer, 1999.</b> Dig through your father's things, the family PC and a shelf of home tapes.</li>
+          <li><b>Slow-burn horror.</b> A storm over the Gulf. A rig that went dark in 1997. Something on the tape that shouldn't be there.</li>
+        </ul>
+        <div class="buttons">
+          <a class="btn" href="#trailer">Watch the trailer</a>
+          <button class="btn" type="button" disabled>Wishlist on Steam (coming soon)</button>
+        </div>
+      </div>
+      <div class="statusbar" aria-hidden="true"><span>Done</span><span>Archive 01 of the VELUM ARCHIVES</span></div>
+    </section>
+
+    <section class="win" id="tepako" aria-labelledby="tepako-title">
+      <div class="titlebar">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="1" fill="#2b2b2b" stroke="#fff"/><path d="M6 5v6l5-3z" fill="#5ec25e"/></svg>
+        <h2 id="tepako-title">Tepako Promo.mpg - Media Player</h2>
+        <span class="controls" aria-hidden="true"><span class="ctl">_</span><span class="ctl">□</span><span class="ctl close">×</span></span>
+      </div>
+      <div class="video"><video id="tp-video" preload="none" playsinline width="1280" height="720" poster="../assets/video/tepako-promo-poster.jpg"><source src="../assets/video/tepako-promo.mp4" type="video/mp4">This browser can't play the video.</video></div>
+      <div class="transport live">
+        <button type="button" class="tbtn big" id="tp-play" aria-label="Play"><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5H5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>
+        <button type="button" class="tbtn" id="tp-stop" aria-label="Stop"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8v8H2z"/></svg></button>
+        <input type="range" class="seekbar" id="tp-seek" min="0" max="1000" step="1" value="0" aria-label="Seek">
+        <span class="time" id="tp-time">0:00 / 1:27</span>
+        <button type="button" class="tbtn" id="tp-mute" aria-label="Mute"><svg class="i-sound" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4.5h2.2L6.5 2v8L3.2 7.5H1z"/><path d="M8 4.2c.8.9.8 2.7 0 3.6M9.4 3c1.5 1.6 1.5 4.4 0 6" fill="none" stroke="currentColor"/></svg><svg class="i-muted" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4.5h2.2L6.5 2v8L3.2 7.5H1z"/><path d="M8 4.5l3 3M11 4.5l-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <input type="range" class="seekbar volbar" id="tp-vol" min="0" max="100" step="1" value="100" aria-label="Volume">
+        <button type="button" class="tbtn" id="tp-full" aria-label="Full screen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+      <div class="statusbar"><span id="tp-status">Ready</span><span>Tepako Promo.mpg</span></div>
+    </section>
+    </div>
+
+    <div class="side">
+      <section class="win" id="trailer" aria-labelledby="trailer-title">
+        <div class="titlebar">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="1" fill="#2b2b2b" stroke="#fff"/><path d="M6 5v6l5-3z" fill="#5ec25e"/></svg>
+          <h2 id="trailer-title">Trailer.mpg - Media Player</h2>
+          <span class="controls" aria-hidden="true"><span class="ctl">_</span><span class="ctl">□</span><span class="ctl close">×</span></span>
+        </div>
+        <div class="video"><p style="margin:0">Trailer coming soon</p></div>
+        <div class="transport" aria-hidden="true"><span class="tbtn"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg></span><span class="tbtn"><svg viewBox="0 0 12 12"><path d="M2.5 1.5H5v9H2.5zM7 1.5h2.5v9H7z"/></svg></span><span class="tbtn"><svg viewBox="0 0 12 12"><path d="M2 2h8v8H2z"/></svg></span><span class="seek"></span><span class="time">0:00</span><span class="tbtn"><svg viewBox="0 0 12 12"><path d="M1 4.5h2.2L6.5 2v8L3.2 7.5H1z"/><path d="M8 4.2c.8.9.8 2.7 0 3.6M9.4 3c1.5 1.6 1.5 4.4 0 6" fill="none" stroke="currentColor"/></svg></span><span class="seek vol"></span></div>
+      </section>
+
+      <section class="win" id="shots" aria-labelledby="shots-title">
+        <div class="titlebar">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="1" fill="#dbe8fb" stroke="#fff"/><path d="M2.5 12.5l3.5-4.5 2.5 3 2-2 3 3.5z" fill="#3c9a3c"/><circle cx="11" cy="5.5" r="1.4" fill="#f2b705"/></svg>
+          <h2 id="shots-title">Screenshots - Picture Viewer</h2>
+          <span class="controls" aria-hidden="true"><span class="ctl">_</span><span class="ctl">□</span><span class="ctl close">×</span></span>
+        </div>
+        <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+        <div class="strip" id="strip" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screenshots: use the arrow buttons or the arrow keys">
+          <figure class="slide" data-name="hellshaft.jpg"><img src="../assets/img/shot-hellshaft.jpg" width="1920" height="1080" alt="HELLSHAFT 3-D running on the desk PC"></figure>
+          <figure class="slide" data-name="basement_stairs.jpg"><img src="../assets/img/shot-basement-stairs.jpg" width="1920" height="1080" loading="lazy" alt="The basement stairs and the lamp"></figure>
+          <figure class="slide" data-name="driving_in.jpg"><img src="../assets/img/shot-driving-in.jpg" width="1920" height="1080" loading="lazy" alt="Driving in: the dashboard and the passenger seat"></figure>
+          <figure class="slide" data-name="road_to_ardell.jpg"><img src="../assets/img/shot-road-to-ardell.jpg" width="1920" height="1080" loading="lazy" alt="The road into Ardell"></figure>
+          <figure class="slide" data-name="front_road.jpg"><img src="../assets/img/shot-front-road.jpg" width="1920" height="1080" loading="lazy" alt="The road out front at golden hour"></figure>
+          <figure class="slide" data-name="trail_to_grave.jpg"><img src="../assets/img/shot-trail-to-grave.jpg" width="1920" height="1080" loading="lazy" alt="The trail down to the grave"></figure>
+          <figure class="slide" data-name="pond.jpg"><img src="../assets/img/shot-pond.jpg" width="1920" height="1080" loading="lazy" alt="The pond"></figure>
+          <figure class="slide" data-name="rig_at_night.jpg"><img src="../assets/img/shot-rig-night-sea.jpg" width="1920" height="1080" loading="lazy" alt="Heron Deep at night in the rain, seen from the sea"></figure>
+        </div>
+        <div class="viewbar">
+          <span class="vname" id="shot-name">hellshaft.jpg</span>
+          <span class="varrows">
+            <button type="button" class="tbtn nav" id="shot-prev" aria-label="Previous picture"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5 3.5 6l5 4.5z"/></svg></button>
+            <button type="button" class="tbtn nav" id="shot-next" aria-label="Next picture"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5 8.5 6l-5 4.5z"/></svg></button>
+          </span>
+          <span class="vcount" id="shot-count" aria-live="polite">1 of 8</span>
+        </div>
+      </section>
+
+      <section class="win" id="readme" aria-labelledby="readme-title">
+        <div class="titlebar">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#5a5a5a"/><path d="M5 7h6M5 10h6" stroke="#7a8aa6"/></svg>
+          <h2 id="readme-title">README.txt - Notepad</h2>
+          <span class="controls" aria-hidden="true"><span class="ctl">_</span><span class="ctl">□</span><span class="ctl close">×</span></span>
+        </div>
+        <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>
+<pre class="notepad">VELUM ARCHIVES: Heron Deep
+Archive 01 of the VELUM ARCHIVES
+
+Developer .. Bandit Studio
+Platform ... PC (Windows)
+Status ..... In development
+Steam ...... Page coming soon
+
+Made by Jack Stewart and Mike Morrell.
+<a href="mailto:jackstewart@banditstudio.dev">jackstewart@banditstudio.dev</a>
+<a href="mailto:mikemorrell@banditstudio.dev">mikemorrell@banditstudio.dev</a>
+
+Next archive: <a href="../index.html#games">Shiranami</a></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<aside class="balloon" aria-label="Notification">
+  <button class="balloon-close" type="button" aria-label="Close notification">×</button>
+  <b>New tape found</b>
+  <p>VELUM ARCHIVES: Heron Deep is in development. The Steam page is coming soon.</p>
+</aside>
+
+<footer class="taskbar">
+  <a class="start" href="../index.html">return</a>
+  <nav class="tasks" aria-label="Windows">
+    <a href="#game">Heron Deep</a>
+    <a href="#trailer">Trailer.mpg</a>
+    <a href="#tepako">Tepako Promo.mpg</a>
+    <a href="#shots">Screenshots</a>
+    <a href="#readme">README.txt</a>
+  </nav>
+  <div class="tray">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M11 5.5c1 .8 1 4.2 0 5M12.8 4c1.8 1.6 1.8 6.4 0 8" stroke="#fff" fill="none"/></svg>
+    <span>6:14 PM</span>
+  </div>
+</footer>
+<script>
+{
+  const close = document.querySelector('.balloon-close');
+  if (close) close.addEventListener('click', () => { close.parentElement.hidden = true; });
+}
+{
+  const strip = document.getElementById('strip');
+  if (strip) {
+    const slides = [...strip.querySelectorAll('.slide')];
+    const nameEl = document.getElementById('shot-name');
+    const countEl = document.getElementById('shot-count');
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    const update = () => {
+      nameEl.textContent = slides[index].dataset.name;
+      countEl.textContent = (index + 1) + ' of ' + slides.length;
+    };
+    const go = n => {
+      index = (n + slides.length) % slides.length;
+      strip.scrollTo({ left: index * strip.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      update();
+    };
+    document.getElementById('shot-prev').addEventListener('click', () => go(index - 1));
+    document.getElementById('shot-next').addEventListener('click', () => go(index + 1));
+    strip.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+    });
+    let settle;
+    strip.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = setTimeout(() => { index = Math.round(strip.scrollLeft / strip.clientWidth); update(); }, 90);
+    });
+    window.addEventListener('resize', () => strip.scrollTo({ left: index * strip.clientWidth }));
+    update();
+  }
+}
+{
+  const v = document.getElementById('tp-video');
+  if (v) {
+    const play = document.getElementById('tp-play');
+    const stop = document.getElementById('tp-stop');
+    const seek = document.getElementById('tp-seek');
+    const time = document.getElementById('tp-time');
+    const mute = document.getElementById('tp-mute');
+    const full = document.getElementById('tp-full');
+    const status = document.getElementById('tp-status');
+    const win = document.getElementById('tepako');
+    let dragging = false;
+    const fmt = s => { const t = Math.max(0, Math.floor(s || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+    const total = () => (isFinite(v.duration) && v.duration > 0 ? v.duration : 87.5);
+    const sync = () => {
+      time.textContent = fmt(v.currentTime) + ' / ' + fmt(total());
+      if (!dragging) seek.value = String(Math.round(v.currentTime / total() * 1000));
+    };
+    const toggle = () => {
+      if (v.paused || v.ended) {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => { status.textContent = 'Could not play'; });
+      } else {
+        v.pause();
+      }
+    };
+    play.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    stop.addEventListener('click', () => { v.pause(); v.currentTime = 0; sync(); status.textContent = 'Stopped'; });
+    seek.addEventListener('input', () => { dragging = true; time.textContent = fmt(seek.value / 1000 * total()) + ' / ' + fmt(total()); });
+    seek.addEventListener('change', () => { v.currentTime = seek.value / 1000 * total(); dragging = false; });
+    const vol = document.getElementById('tp-vol');
+    const showMute = () => {
+      const off = v.muted || v.volume === 0;
+      mute.classList.toggle('on', off);
+      mute.setAttribute('aria-label', off ? 'Unmute' : 'Mute');
+    };
+    mute.addEventListener('click', () => {
+      if (v.volume === 0) { v.volume = 0.5; vol.value = '50'; v.muted = false; }
+      else { v.muted = !v.muted; }
+      showMute();
+    });
+    vol.addEventListener('input', () => {
+      v.volume = vol.value / 100;
+      if (v.volume > 0) v.muted = false;
+      showMute();
+    });
+    full.addEventListener('click', () => {
+      try {
+        if (document.fullscreenElement) { document.exitFullscreen(); return; }
+        const p = win.requestFullscreen ? win.requestFullscreen() : null;
+        if (p && p.catch) p.catch(() => { status.textContent = 'Full screen is not allowed here'; });
+      } catch (e) {
+        status.textContent = 'Full screen is not allowed here';
+      }
+    });
+    v.addEventListener('play', () => { play.classList.add('on'); play.setAttribute('aria-label', 'Pause'); status.textContent = 'Playing'; });
+    v.addEventListener('pause', () => {
+      play.classList.remove('on');
+      play.setAttribute('aria-label', 'Play');
+      if (!v.ended && v.currentTime > 0) status.textContent = 'Paused';
+    });
+    v.addEventListener('ended', () => { status.textContent = 'Finished'; });
+    ['timeupdate', 'loadedmetadata', 'durationchange'].forEach(ev => v.addEventListener(ev, sync));
+    sync();
+  }
+}
+</script>
+</body>
+</html>
